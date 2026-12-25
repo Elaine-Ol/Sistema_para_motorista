@@ -1,0 +1,17 @@
+<section class="painel-op">
+    <form method="GET" class="form-filtros" action="{{ url_for(endpoint_filtro) }}">
+        <div class="campo-op campo-amplo"><label for="q">Pesquisar</label><input type="search" name="q" id="q" maxlength="100" value="{{ q }}" placeholder="Destino, solicitante ou veículo"></div>
+        <div class="campo-op"><label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="">Todos</option>
+                {% for chave,nome in status_nomes.items() %}
+                <option value="{{ chave }}" {% if status==chave %}selected{% endif %}>{{ nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo-op"><label for="inicio">De</label><input id="inicio" name="inicio" type="date" value="{{ inicio }}"></div>
+        <div class="campo-op"><label for="fim">Até</label><input id="fim" name="fim" type="date" value="{{ fim }}"></div>
+        <button class="btn-op-principal" type="submit">Filtrar</button>
+        <a class="btn-op-secundario" href="{{ url_for(endpoint_filtro) }}">Limpar</a>
+    </form>
+</section>

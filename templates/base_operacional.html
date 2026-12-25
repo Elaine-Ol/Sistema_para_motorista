@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} | Sistema de Reserva de Veículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tela_inicial.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/integracao_acesso.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/operacional.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    {% block css_especifico %}{% endblock %}
+</head>
+<body>
+    <div class="grid-container layout-operacional">
+        {% include "_menu_sistema.html" %}
+        <header class="header">
+            <div class="titulo-header">
+                <h2>{{ titulo }}</h2>
+                {% if subtitulo %}<p>{{ subtitulo }}</p>{% endif %}
+            </div>
+            <a href="{{ url_for('perfil') }}" class="destaque" aria-label="Meu perfil">
+                <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                <span>{{ g.usuario.nome }}</span>
+                <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
+            </a>
+        </header>
+        <main class="main-container">
+            {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+            <p class="mensagem-acesso {{ categoria }}" role="status">{{ mensagem }}</p>
+            {% endfor %}
+            {% block conteudo %}{% endblock %}
+        </main>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

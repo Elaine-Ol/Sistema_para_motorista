@@ -1,0 +1,73 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Consultar Veículos" %}
+{% set subtitulo = "Consulte a frota e a disponibilidade para o período desejado." %}
+{% set pagina_ativa = "veiculos" %}
+
+{% block conteudo %}
+    {% if g.usuario.perfil == 'admin' %}
+    <div class="topo-acoes">
+        <a class="btn-op-principal" href="{{ url_for('cadastro_veiculo') }}">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span> Cadastrar veículo
+        </a>
+        <a class="btn-op-secundario" href="{{ url_for('motoristas') }}">Motoristas</a>
+    </div>
+    {% endif %}
+    <section class="painel-op">
+        <form method="GET" action="{{ url_for('consultar_veiculos') }}" class="form-filtros">
+            <div class="campo-op">
+                <label for="q">Buscar</label>
+                <input id="q" name="q" type="search" value="{{ q }}" maxlength="100" placeholder="Placa, modelo ou código">
+            </div>
+            <div class="campo-op">
+                <label for="tipo">Tipo</label>
+                <select id="tipo" name="tipo">
+                    <option value="">Todos</option>
+                    {% for chave,nome in tipos.items() %}
+                    <option value="{{ chave }}" {% if tipo==chave %}selected{% endif %}>{{ nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="campo-op">
+                <label for="situacao">Situação</label>
+                <select id="situacao" name="situacao">
+                    <option value="">Todas</option>
+                    {% for chave,nome in situacoes.items() %}
+                    <option value="{{ chave }}" {% if situacao==chave %}selected{% endif %}>{{ nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="campo-op"><label for="inicio">Data inicial</label><input id="inicio" name="inicio" type="date" value="{{ inicio.isoformat() }}"></div>
+            <div class="campo-op"><label for="fim">Data final</label><input id="fim" name="fim" type="date" value="{{ fim.isoformat() }}"></div>
+            <button class="btn-op-principal" type="submit">Filtrar</button>
+            <a class="btn-op-secundario" href="{{ url_for('consultar_veiculos') }}">Limpar</a>
+        </form>
+        <p class="texto-op">Disponibilidade calculada de {{ inicio.strftime('%d/%m/%Y') }} a {{ fim.strftime('%d/%m/%Y') }}. Uma solicitação pendente também ocupa o período até ser analisada.</p>
+    </section>
+    <section class="painel-op painel-tabela">
+        <div class="cabecalho-painel"><h3>Frota</h3><span>{{ frota|length }} veículo(s)</span></div>
+        <div class="table-responsive">
+            <table class="tabela-op">
+                <thead><tr><th>Identificador</th><th>Placa</th><th>Marca / Modelo</th><th>Ano</th><th>Tipo</th><th>Situação</th><th>Ações</th></tr></thead>
+                <tbody>
+                {% for v in frota %}
+                    <tr>
+                        <td>{{ v.identificador }}</td><td>{{ v.placa }}</td><td>{{ v.marca }} {{ v.modelo }}</td><td>{{ v.ano }}</td>
+                        <td>{{ tipos.get(v.tipo,v.tipo) }}</td>
+                        <td><span class="status-op {{ v.situacao_consulta }}">{{ situacoes[v.situacao_consulta] }}</span></td>
+                        <td class="acoes-op">
+                            {% if v.situacao_consulta == 'disponivel' %}
+                            <a class="btn-op-mini" href="{{ url_for('solicitar_reserva', veiculo_id=v.id) }}">Solicitar</a>
+                            {% endif %}
+                            {% if g.usuario.perfil == 'admin' %}
+                            <a class="btn-op-mini" href="{{ url_for('editar_veiculo', veiculo_id=v.id) }}">Editar</a>
+                            {% elif v.situacao_consulta != 'disponivel' %}—{% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="vazio-op">Nenhum veículo encontrado.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

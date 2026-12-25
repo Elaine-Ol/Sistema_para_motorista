@@ -1,0 +1,26 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Recuperação de senha" %}
+{% set subtitulo = "Emissão assistida de código temporário por administrador autorizado." %}
+{% set pagina_ativa = "usuarios" %}
+{% block conteudo %}
+<section class="painel-op painel-codigo">
+    <h3>{{ u.nome }}</h3>
+    <p class="texto-op">{{ u.email }}</p>
+    {% if codigo %}
+        <div class="codigo-seguro" role="status">
+            <strong>Código temporário</strong>
+            <p>{{ codigo }}</p>
+            <small>Válido por 10 minutos, uso único, até 5 tentativas.</small>
+        </div>
+        <p>Entregue o código ao titular por um canal seguro. Oriente-o a acessar a opção "Esqueci minha senha" ou "Já tenho um código". O código não será exibido novamente.</p>
+        <a class="btn-op-principal" href="{{ url_for('usuarios') }}">Voltar aos usuários</a>
+    {% else %}
+        <p>Confirme a identidade do titular antes de gerar um código. A nova emissão invalida códigos anteriores.</p>
+        <form method="POST" action="{{ url_for('recuperacao_administrativa',usuario_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="check-op"><input type="checkbox" name="identidade_confirmada" required> Confirmei a identidade do titular.</label>
+            <div class="topo-acoes depois-form"><button class="btn-op-principal" type="submit">Gerar código</button><a class="btn-op-secundario" href="{{ url_for('usuarios') }}">Cancelar</a></div>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

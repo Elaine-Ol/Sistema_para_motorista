@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda de Viagens | Sistema de Reserva de Veículos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS da página -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tela_inicial.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/integracao_acesso.css') }}">
+
+    <!-- Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <div class="grid-container">
+
+        <!-- CABEÇALHO -->
+        <header class="header">
+
+            <div class="titulo-header">
+                <h2>Agenda de Viagens</h2>
+                <p>Visualize as reservas e viagens programadas para o instituto.</p>
+            </div>
+
+            <div class="header-direita">
+
+                <form class="busca" id="formBusca" role="search" action="{{ url_for('tela_inicial') }}" method="GET">
+                    <input type="hidden" name="ano" value="{{ ano }}">
+                    <input type="hidden" name="mes" value="{{ mes }}">
+
+                    <label for="busca" class="visualmente-oculto">
+                        Pesquisar
+                    </label>
+
+                    <span class="material-symbols-outlined" aria-hidden="true">
+                        search
+                    </span>
+
+                    <input
+                        type="search"
+                        id="busca"
+                        name="q" value="{{ q }}"
+                        placeholder="Pesquisar"
+                        maxlength="100"
+                    >
+
+                </form>
+
+                <a href="{{ url_for('perfil') }}" class="destaque" aria-label="Meu perfil">
+
+                    <span class="material-symbols-outlined" aria-hidden="true">
+                        person
+                    </span>
+
+                    <span id="nomeUsuario">{{ g.usuario.nome }}</span>
+
+                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+        <!-- FIM CABEÇALHO -->
+
+
+        <!-- SIDEBAR -->
+        {% set pagina_ativa = "inicio" %}
+        {% include "_menu_sistema.html" %}
+        <!-- FIM SIDEBAR -->
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-container">
+
+            <!-- CALENDÁRIO -->
+            <section class="cards" aria-labelledby="mes-atual">
+
+                <div class="calendario-topo">
+
+                    <h2 id="mes-atual" class="calendario-mes">
+                        {{ titulo_mes }} / {{ ano }}
+                    </h2>
+
+                    <div class="calendario-nav">
+                        <a class="btn-cal" href="{{ url_for('tela_inicial', ano=anterior.year, mes=anterior.month, q=q) }}" aria-label="Mês anterior"><i class="bi bi-chevron-left"></i></a>
+                        <a class="btn-cal" href="{{ url_for('tela_inicial', ano=proximo.year, mes=proximo.month, q=q) }}" aria-label="Próximo mês"><i class="bi bi-chevron-right"></i></a>
+                        <a class="btn-cal" href="{{ url_for('tela_inicial') }}">Hoje</a>
+                    </div>
+
+                    <ul class="legenda">
+
+                        <li>
+                            <span class="ponto ponto-viagem"></span>
+                            Viagem programada
+                        </li>
+
+                        <li>
+                            <span class="ponto ponto-sem"></span>
+                            Sem viagem
+                        </li>
+
+                        <li>
+                            <span class="ponto ponto-hoje"></span>
+                            Hoje
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                {% if q %}
+                <p role="status" class="resultado-busca">{{ total_filtradas }} resultado(s) para "{{ q }}" neste mês.
+                    <a href="{{ url_for('tela_inicial', ano=ano, mes=mes) }}">Limpar pesquisa</a>
+                </p>
+                {% endif %}
+                <div class="calendario-scroll">
+
+                    <div class="calendario-grid" id="calendarioGrid">
+
+                        {% for nome in ('Dom','Seg','Ter','Qua','Qui','Sex','Sáb') %}
+                        <div class="dia-semana">{{ nome }}</div>
+                        {% endfor %}
+                        {% for celula in dias %}
+                        <div class="dia{% if celula.fora %} fora{% endif %}{% if celula.hoje %} hoje{% endif %}">
+                            <span class="num">{{ celula.dia.day }}</span>
+                            {% for viagem in celula.eventos %}
+                            <p class="evento" title="{{ viagem.identificador }} — {{ viagem.modelo }}">Viagem — {{ viagem.destino }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESUMO DO MÊS -->
+            <section class="cards">
+
+                <h4 class="titulo-cars">Resumo do mês</h4>
+
+                <div class="main-cards">
+
+                    <!-- CARD VIAGENS -->
+                    <div class="card">
+
+                        <div class="card-icon icon">
+
+                            <span class="material-symbols-outlined icon-azul">
+                                electric_car
+                            </span>
+
+                        </div>
+
+                        <div class="card-item">
+                            <p class="text-primeiro">Viagens este mês</p>
+                        </div>
+
+                        <span
+                            class="text-primeiro font-weight-bold"
+                            id="totalViagens"
+                        >
+                            {{ total_viagens }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- CARD VEÍCULOS -->
+                    <div class="card">
+
+                        <div class="card-icon icon-item">
+
+                            <span class="material-symbols-outlined icon-laranja">
+                                calendar_add_on
+                            </span>
+
+                        </div>
+
+                        <div class="card-item">
+                            <p class="text-primeiro">Veículos reservados</p>
+                        </div>
+
+                        <span
+                            class="text-primeiro font-weight-bold"
+                            id="totalVeiculos"
+                        >
+                            {{ total_veiculos }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- CARD SOLICITAÇÕES -->
+                    <div class="card" id="cardConexoes">
+
+                        <div class="card-icon item-icon">
+
+                            <span class="material-symbols-outlined icon-verde">
+                                article
+                            </span>
+
+                        </div>
+
+                        <div class="card-item">
+                            <p class="text-primeiro">Solicitações pendentes</p>
+                        </div>
+
+                        <span
+                            class="text-primeiro font-weight-bold"
+                            id="totalPendentes"
+                        >
+                            {{ total_pendentes }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+        <!-- FIM CONTEÚDO PRINCIPAL -->
+
+    </div>
+
+
+</body>
+</html>

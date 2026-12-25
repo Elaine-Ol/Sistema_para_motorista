@@ -1,0 +1,11 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Minhas Reservas" %}
+{% set subtitulo = "Acompanhe suas solicitações e o histórico das viagens." %}
+{% set pagina_ativa = "minhas-reservas" %}
+{% set endpoint_filtro = "minhas_reservas" %}
+{% set todas = false %}
+{% block conteudo %}
+<div class="topo-acoes"><a class="btn-op-principal" href="{{ url_for('solicitar_reserva') }}"><span class="material-symbols-outlined" aria-hidden="true">add</span> Solicitar reserva</a></div>
+{% include "_filtro_reservas.html" %}
+{% include "_lista_reservas.html" %}
+{% endblock %}

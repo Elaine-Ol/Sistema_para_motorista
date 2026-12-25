@@ -1,0 +1,33 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Notificações" %}
+{% set subtitulo = "Acompanhe as atualizações das suas reservas e solicitações." %}
+{% set pagina_ativa = "notificacoes" %}
+{% block conteudo %}
+<section class="painel-op">
+    <div class="cabecalho-painel">
+        <div class="abas-op">
+            {% for chave,rotulo in [('todas','Todas'),('nao-lidas','Não lidas'),('lidas','Lidas')] %}
+            <a href="{{ url_for('notificacoes', filtro=chave) }}" class="{% if filtro==chave %}ativa{% endif %}" {% if filtro==chave %}aria-current="page"{% endif %}>{{ rotulo }}</a>
+            {% endfor %}
+        </div>
+        <form method="POST" action="{{ url_for('ler_todas_notificacoes') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn-op-secundario" type="submit">Marcar todas como lidas</button>
+        </form>
+    </div>
+    <div class="lista-notificacoes-op">
+        {% for n in notificacoes %}
+        <article class="notificacao-op {% if not n.lida %}nao-lida{% endif %}">
+            <span class="material-symbols-outlined icone-notificacao" aria-hidden="true">{{ 'notifications' if not n.lida else 'notifications_none' }}</span>
+            <div class="conteudo-notificacao"><p>{{ n.mensagem }}</p><small>{{ n.criado_em.strftime('%d/%m/%Y às %H:%M') }}</small>
+                {% if n.reserva_id %}<a href="{{ url_for('detalhes_reserva', reserva_id=n.reserva_id) }}">Ver reserva</a>{% endif %}
+            </div>
+            {% if not n.lida %}<form method="POST" action="{{ url_for('ler_notificacao', notificacao_id=n.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn-op-mini" type="submit">Marcar como lida</button>
+            </form>{% else %}<span class="status-op disponivel">Lida</span>{% endif %}
+        </article>
+        {% else %}<p class="vazio-op">Nenhuma notificação encontrada.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

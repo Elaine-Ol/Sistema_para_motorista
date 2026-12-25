@@ -1,0 +1,154 @@
+/* BARRA DE PESQUISA E BOTÃO */
+
+.usuarios-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.usuarios-pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #dce6ea;
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 42px;
+    flex: 1;
+}
+
+.usuarios-pesquisa span {
+    color: #8ba0aa;
+}
+
+.usuarios-pesquisa input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.btn-novo-usuario {
+    background: #00634f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 18px;
+    height: 42px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-novo-usuario:hover {
+    background: #004f40;
+}
+
+/* TABELA DE USUÁRIOS */
+
+.tabela-usuarios {
+    background: white;
+    border: 1px solid #e4ecef;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.tabela-usuarios table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.tabela-usuarios thead {
+    background: #f0f6f8;
+}
+
+.tabela-usuarios th {
+    color: #607985;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+
+.tabela-usuarios td {
+    color: #526b77;
+    font-size: 13px;
+    padding: 14px 16px;
+    border-top: 1px solid #edf1f3;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tabela-usuarios tbody tr:hover {
+    background: #fbfdfd;
+}
+
+
+/* STATUS DOS USUÁRIOS */
+
+.status-usuario {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ativo {
+    background: #dff4e8;
+    color: #278453;
+}
+
+.inativo {
+    background: #ffe3e6;
+    color: #d94a5a;
+}
+
+
+/* BOTÕES DE AÇÃO */
+
+.btn-editar,
+.btn-opcoes {
+    background: white;
+    border: 1px solid #dce6ea;
+    color: #607985;
+    height: 30px;
+    cursor: pointer;
+}
+
+.btn-editar {
+    padding: 0 12px;
+    border-radius: 5px 0 0 5px;
+    font-size: 12px;
+}
+
+.btn-opcoes {
+    width: 30px;
+    border-radius: 0 5px 5px 0;
+    margin-left: -5px;
+}
+
+.btn-editar:hover,
+.btn-opcoes:hover {
+    border-color: #16856d;
+    color: #00634f;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .usuarios-topo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-novo-usuario {
+        width: 100%;
+    }
+}

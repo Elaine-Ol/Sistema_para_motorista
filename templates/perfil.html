@@ -1,0 +1,54 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Meu Perfil" %}
+{% set subtitulo = "Visualize seus dados pessoais e altere sua senha." %}
+{% set pagina_ativa = "perfil" %}
+{% block conteudo %}
+<div class="perfil-grid-op">
+    <section class="painel-op">
+        <h3>Dados pessoais</h3>
+        <form method="POST" action="{{ url_for('salvar_perfil') }}" id="formDados">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="campo-op"><label for="nome">Nome</label><input id="nome" name="nome" maxlength="120" value="{{ usuario.nome }}" required></div>
+            <div class="campo-op"><label for="matricula">Matrícula</label><input id="matricula" value="{{ usuario.matricula }}" readonly></div>
+            <div class="campo-op"><label for="email">E-mail</label><input type="email" id="email" value="{{ usuario.email }}" readonly></div>
+            <div class="campo-op"><label for="telefone">Telefone</label><input type="tel" id="telefone" name="telefone" maxlength="20" value="{{ usuario.telefone or '' }}" placeholder="(00) 00000-0000"></div>
+            <div class="campo-op"><label for="perfilConta">Perfil de acesso</label><input id="perfilConta" value="{{ perfis[usuario.perfil] }}" readonly></div>
+            <p class="texto-op">Matrícula, e-mail institucional e permissões são protegidos e não podem ser alterados nesta tela.</p>
+            <button class="btn-op-principal largura-total" type="submit">Salvar alterações</button>
+        </form>
+    </section>
+    <section class="painel-op">
+        <h3>Alterar senha</h3>
+        <form method="POST" action="{{ url_for('alterar_senha') }}" id="formSenha">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% for id,rotulo,placeholder,autocomplete in [
+                ('senhaAtual','Senha atual','Digite a senha atual','current-password'),
+                ('novaSenha','Nova senha','Digite a nova senha','new-password'),
+                ('confirmarSenha','Confirmar nova senha','Confirme sua nova senha','new-password')] %}
+            <div class="campo-op">
+                <label for="{{ id }}">{{ rotulo }}</label>
+                <div class="campo-senha-op">
+                    <input type="password" id="{{ id }}" name="{{ id }}" autocomplete="{{ autocomplete }}" placeholder="{{ placeholder }}" {% if id !='senhaAtual' %}minlength="8" maxlength="128"{% endif %} required>
+                    <button type="button" data-senha="{{ id }}" aria-label="Mostrar senha" aria-pressed="false"><span class="material-symbols-outlined">visibility</span></button>
+                </div>
+            </div>
+            {% if id=='novaSenha' %}
+            <div class="requisitos-senha">
+                <strong>A nova senha deve conter:</strong>
+                <ul>
+                    <li id="reqTamanho">Pelo menos 8 caracteres</li>
+                    <li id="reqMaiuscula">Uma letra maiúscula</li>
+                    <li id="reqMinuscula">Uma letra minúscula</li>
+                    <li id="reqNumero">Um número</li>
+                    <li id="reqEspecial">Um caractere especial</li>
+                </ul>
+            </div>
+            {% endif %}
+            {% endfor %}
+            <p class="texto-op">Após alterar a senha, faça login novamente.</p>
+            <button class="btn-op-principal largura-total" type="submit">Alterar senha</button>
+        </form>
+    </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/perfil_integrado.js') }}" defer></script>{% endblock %}

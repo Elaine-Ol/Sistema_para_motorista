@@ -1,0 +1,177 @@
+
+.recuperacao-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.icone-recuperacao {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.icone-recuperacao span {
+    font-size: 48px;
+    color: #064B3B;
+}
+
+.cabecalho-recuperacao {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.cabecalho-recuperacao h1 {
+    color: #064B3B;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.cabecalho-recuperacao p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.campo-formulario {
+    margin-bottom: 20px;
+}
+
+.campo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.campo-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    padding: 0 12px;
+    min-height: 48px;
+}
+
+.campo-input:focus-within {
+    border-color: #064B3B;
+    box-shadow: 0 0 0 2px rgba(6, 75, 59, 0.12);
+}
+
+.campo-input span {
+    color: #064B3B;
+    margin-right: 10px;
+}
+
+.campo-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+}
+
+.btn-recuperar {
+    width: 100%;
+    border: none;
+    border-radius: 7px;
+    background: #064B3B;
+    color: #fff;
+    padding: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-recuperar:hover {
+    background: #04392d;
+}
+
+.mensagem {
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.mensagem.erro {
+    background: #fdeaea;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+.mensagem.sucesso {
+    background: #e7f5ec;
+    color: #176b38;
+    border: 1px solid #b7dfc3;
+}
+
+.area-codigo-teste {
+    margin-top: 25px;
+    padding: 18px;
+    background: #f1f5f6;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.area-codigo-teste p {
+    font-size: 13px;
+    color: #444;
+}
+
+.codigo-gerado {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: #064B3B;
+    margin: 15px 0;
+}
+
+.link-redefinir {
+    display: inline-block;
+    color: #064B3B;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-redefinir:hover {
+    text-decoration: underline;
+}
+
+.voltar-login {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.voltar-login a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #064B3B;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.voltar-login a:hover {
+    text-decoration: underline;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .recuperacao-container {
+        margin: 20px auto;
+        padding: 25px 20px;
+    }
+
+}

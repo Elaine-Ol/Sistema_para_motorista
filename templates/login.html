@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Sistema de Reserva de Veículos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/integracao_acesso.css') }}">
+
+    <!-- Fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="grid-container">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar">
+
+            <div class="sidebar-title">
+
+                <div class="sidebar-brand">
+
+                    <img
+                        src="{{ url_for('static', filename='img/if.svg.webp') }}"
+                        alt="Logo do Instituto Federal Baiano"
+                        class="img-if"
+                    >
+
+                    <span>Instituto Federal Baiano</span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-container">
+
+            <section class="login-container">
+
+                <!-- CABEÇALHO -->
+                <header class="login-header">
+
+                    <h1>Sistema de Reserva de Veículos</h1>
+
+                    <p>Acesse sua conta para continuar.</p>
+
+                </header>
+
+                <!-- FORMULÁRIO -->
+                <form class="form-login" id="formLogin" method="POST" action="{{ url_for('login') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <!-- EMAIL INSTITUCIONAL -->
+                    <div class="campo-input">
+
+                        <span class="material-symbols-outlined" aria-hidden="true">
+                            mail
+                        </span>
+
+                        <input
+                            type="email"
+                            id="usuario"
+                            name="usuario"
+                            value="{{ email }}"
+                            placeholder="E-mail institucional"
+                            autocomplete="username"
+                            inputmode="email"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- SENHA -->
+                    <div class="campo-input">
+
+                        <span class="material-symbols-outlined" aria-hidden="true">
+                            lock
+                        </span>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            id="botaoMostrarSenha"
+                            aria-label="Mostrar senha"
+                            aria-pressed="false"
+                        >
+
+                            <span
+                                class="material-symbols-outlined"
+                                id="iconeSenha"
+                                aria-hidden="true"
+                            >
+                                visibility
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <!-- OPÇÕES DO LOGIN -->
+                    <div class="opcoes-login">
+
+                        <label class="lembrar">
+
+                            <input
+                                type="checkbox"
+                                id="lembrar"
+                                name="lembrar"
+                                {% if lembrar %}checked{% endif %}
+                            >
+
+                            <span>Lembrar-me</span>
+
+                        </label>
+
+                        <a href="{{ url_for('recuperar_senha') }}" class="esqueci-senha">
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+                    <!-- MENSAGEM -->
+                    <p
+                        id="mensagemErro"
+                        class="mensagem-erro"
+                        role="alert"
+                        aria-live="polite"
+                        {% if not erro %}hidden{% endif %}
+                    >{{ erro or '' }}</p>
+
+                    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+                    <p class="mensagem-acesso {{ categoria }}" role="status">{{ mensagem }}</p>
+                    {% endfor %}
+
+                    <!-- BOTÃO ENTRAR -->
+                    <button type="submit" class="btn-entrar" id="btnEntrar">
+                        Entrar
+                    </button>
+
+                    <!-- CADASTRO -->
+                    <div class="fazer-cadastro">
+
+                        <span>Não possui uma conta?</span>
+
+                        <a href="{{ url_for('cadastro') }}">
+                            Fazer cadastro
+                        </a>
+
+                    </div>
+
+                </form>
+
+                <!-- RODAPÉ -->
+                <footer class="rodape-login">
+
+                    <img
+                        src="{{ url_for('static', filename='img/if.svg.webp') }}"
+                        alt="Logo do Instituto Federal Baiano"
+                    >
+
+                    <div class="texto-rodape">
+
+                        <strong>Instituto Federal Baiano</strong>
+
+                        <p>Campus Bom Jesus da Lapa</p>
+
+                    </div>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+</body>
+</html>

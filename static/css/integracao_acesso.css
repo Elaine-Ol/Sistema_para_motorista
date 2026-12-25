@@ -1,0 +1,79 @@
+
+        #campoPerfilOutro[hidden] {
+            display: none !important;
+        }
+
+        .requisitos-senha {
+            grid-column: 1 / -1;
+            margin: 0 0 18px;
+            padding: 14px;
+            background: #f1f5f6;
+            border: 1px solid #e0e7e9;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .requisitos-senha strong {
+            display: block;
+            margin-bottom: 9px;
+            color: #333;
+        }
+
+        .requisitos-senha ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .requisitos-senha li {
+            color: #777;
+            margin-bottom: 6px;
+            transition: color 0.2s;
+        }
+
+        .requisitos-senha li:last-child {
+            margin-bottom: 0;
+        }
+
+        .requisitos-senha li.valido {
+            color: #176b38;
+            font-weight: 600;
+        }
+
+        .requisitos-senha li.valido::marker {
+            color: #176b38;
+        }
+
+        .texto-ajuda {
+            display: block;
+            margin-top: 6px;
+            color: #777;
+            font-size: 12px;
+        }
+    
+[hidden] { display: none !important; }
+.mensagem-acesso { padding: 12px; border-radius: 7px; font-size: 14px; }
+.mensagem-acesso.sucesso { background: #e7f4ed; color: #185b38; }
+.mensagem-acesso.erro { background: #fce9e9; color: #a32020; }
+.sidebar-lista a.sidebar-lista-item[aria-current="page"] {
+    background: #176b58; color: #fff; font-weight: 600;
+}
+.sidebar-lista form { margin: 0; width: 100%; }
+.sidebar-lista .btn-sair-integrado {
+    display: flex; align-items: center; gap: 13px; width: 100%;
+    border: 0; background: transparent; color: rgba(255,255,255,.85);
+    font-size: 14px; text-align: left; padding: 12px 14px; border-radius: 6px;
+}
+.sidebar-lista .btn-sair-integrado:hover,
+.sidebar-lista .btn-sair-integrado:focus-visible { background: rgba(255,255,255,.12); color: white; }
+.calendario-nav a.btn-cal { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+a.destaque { text-decoration: none; }
+.resultado-busca { margin: 0 0 14px; font-size: 14px; }
+.resultado-busca a { color: #064b3b; }
+.form-aprovacao { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.form-aprovacao select { min-width: 145px; max-width: 220px; }
+.usuario-email { display: block; color: #53656b; font-size: 12px; overflow-wrap: anywhere; }
+.sidebar-lista .sidebar-lista-item { text-decoration: none; }
+
+/* Manter a identidade do cabeçalho também quando o nome é um link. */
+a.destaque, a.destaque:visited { color: #1b2d3a; }
+a.destaque:hover { color: #064b3b; }

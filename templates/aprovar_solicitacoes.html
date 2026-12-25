@@ -1,0 +1,10 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Aprovação de Solicitações" %}
+{% set subtitulo = "Analise as solicitações recebidas e verifique seus detalhes." %}
+{% set pagina_ativa = "solicitacoes" %}
+{% set endpoint_filtro = "aprovar_solicitacoes" %}
+{% set todas = true %}
+{% block conteudo %}
+{% include "_filtro_reservas.html" %}
+{% include "_lista_reservas.html" %}
+{% endblock %}

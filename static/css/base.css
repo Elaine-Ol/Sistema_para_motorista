@@ -1,0 +1,180 @@
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f1f5f6;
+    color: #666;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+#sidebar {
+    grid-area: sidebar;
+    height: 100%;
+    background: #064B3B;
+    color: #fff;
+    overflow-y: auto;
+}
+
+.sidebar-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.sidebar-brand {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-lista {
+    padding: 0;
+    margin-top: 25px;
+    list-style-type: none;
+}
+
+.sidebar-lista-item {
+    padding: 12px 20px;
+    font-size: 18px;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.sidebar-lista-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.icon-dashboard {
+    font-size: 22px;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/* ========================================
+   IMAGEM E DIVISÓRIA
+======================================== */
+
+.img-if {
+    width: 40px;
+    flex-shrink: 0;
+}
+
+.linha-destaque {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.header {
+    grid-area: header;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 35px 38px 20px;
+}
+
+.titulo-header h2 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1b2d3a;
+}
+
+.titulo-header p {
+    margin: 0;
+    font-size: 15px;
+    color: #5f6f7a;
+}
+
+.destaque {
+    margin-left: auto;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+/* ========================================
+   RESPONSIVIDADE COMPARTILHADA
+======================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar-brand {
+        font-size: 17px;
+    }
+
+    .sidebar-lista-item {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .sidebar-title {
+        margin-bottom: 10px;
+    }
+
+    .sidebar-lista {
+        margin-top: 10px;
+    }
+
+    .sidebar-lista-item {
+        font-size: 14px;
+        padding: 9px 15px;
+    }
+
+}
+
+/* ========================================
+   ITEM ATIVO DA SIDEBAR
+======================================== */
+
+.sidebar-lista a.active {
+    background-color: #176b58;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+/* Ícone do item ativo */
+.sidebar-lista a.active span {
+    color: #ffffff;
+}
+
+/* Efeito ao passar o mouse */
+.sidebar-lista a.active:hover {
+    background-color: #1d7963;
+    color: #ffffff;
+}

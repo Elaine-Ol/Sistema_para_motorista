@@ -1,0 +1,252 @@
+/* ---------- Configurações Gerais ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f1f5f6;
+    color: #666;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* ---------- Layout ---------- */
+.grid-container {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+    height: 100vh;
+    height: 100dvh;
+    background-color: #f1f5f6;
+}
+
+/* ---------- CONTEÚDO PRINCIPAL ---------- */
+
+.main-container {
+    grid-area: main;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #f1f5f6;
+}
+
+/* ---------- CARD DE LOGIN ---------- */
+
+.login-container {
+    width: 100%;
+    max-width: 520px;
+    background-color: #fff;
+    padding: 45px 50px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- CABEÇALHO DO LOGIN ---------- */
+
+.login-header {
+    margin-bottom: 35px;
+}
+
+.login-header h1 {
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #064B3B;
+}
+
+.login-header p {
+    font-size: 16px;
+    color: #5f6f7a;
+}
+
+/* ---------- FORMULÁRIO ---------- */
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ---------- CAMPOS DE ENTRADA ---------- */
+
+.campo-input {
+    display: flex;
+    align-items: center;
+    height: 55px;
+    padding: 0 15px;
+    gap: 12px;
+    border: 1px solid #d2dce0;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: 0.3s;
+}
+
+.campo-input:focus-within {
+    border-color: #064B3B;
+    box-shadow: 0 0 0 3px rgba(6, 75, 59, 0.10);
+}
+
+.campo-input > span {
+    color: #718087;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.campo-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    color: #333;
+}
+
+.campo-input input::placeholder {
+    color: #8a969c;
+}
+
+/* ---------- BOTÃO MOSTRAR SENHA ---------- */
+
+.mostrar-senha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mostrar-senha span {
+    color: #718087;
+    font-size: 22px;
+}
+
+/* ---------- OPÇÕES DO LOGIN ---------- */
+
+.opcoes-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #5f6f7a;
+    cursor: pointer;
+}
+
+.lembrar input {
+    accent-color: #064B3B;
+    cursor: pointer;
+}
+
+.esqueci-senha {
+    color: #064B3B;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.esqueci-senha:hover {
+    text-decoration: underline;
+}
+
+/* ---------- BOTÃO ENTRAR ---------- */
+
+.btn-entrar {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 8px;
+    background-color: #064B3B;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-entrar:hover {
+    background-color: #04392d;
+}
+
+/* ---------- FAZER CADASTRO ---------- */
+
+.fazer-cadastro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #5f6f7a;
+}
+
+.fazer-cadastro a {
+    color: #064B3B;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fazer-cadastro a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- RODAPÉ DO LOGIN ---------- */
+
+.rodape-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.rodape-login img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.texto-rodape strong {
+    font-size: 13px;
+    color: #064B3B;
+}
+
+.texto-rodape p {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #718087;
+}
+
+
+/* ========================================
+   MENSAGEM DE ERRO
+======================================== */
+
+.mensagem-erro {
+    margin: -8px 0 0;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #fde5e7;
+    color: #c52d3d;
+    font-size: 13px;
+    text-align: center;
+}
+
+.mensagem-erro[hidden] {
+    display: none;
+}

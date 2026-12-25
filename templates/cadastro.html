@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Usuário | Sistema de Reserva de Veículos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro.css') }}">
+
+    <!-- Fontes e ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/integracao_acesso.css') }}">
+
+</head>
+
+<body>
+
+    <div class="grid-container">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar">
+
+            <div class="sidebar-title">
+                <div class="sidebar-brand">
+
+                    <img src="{{ url_for('static', filename='img/if.svg.webp') }}"
+                         alt="Logo do Instituto Federal Baiano"
+                         class="img-if">
+
+                    <span>Instituto Federal Baiano</span>
+
+                </div>
+            </div>
+
+            <nav class="sidebar-lista"></nav>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-container">
+
+            <!-- CABEÇALHO -->
+            <header class="header">
+
+                <div class="titulo-header">
+                    <h2>Cadastro de Usuário</h2>
+                    <p>Preencha os dados para solicitar uma nova conta.</p>
+                </div>
+
+                <div class="destaque">
+                    <a href="{{ url_for('login') }}" aria-label="Ir para login">
+                        <span class="material-symbols-outlined">login</span>
+                    </a>
+                    <span>Fazer Login</span>
+                </div>
+
+            </header>
+
+            <!-- FORMULÁRIO -->
+            <section class="cadastro-container">
+
+                <form id="formCadastro" class="form-cadastro" method="POST" action="{{ url_for('cadastro') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="formulario-grid">
+
+                        <!-- Nome completo -->
+                        <div class="campo-formulario">
+
+                            <label for="nome">Nome completo *</label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome" value="{{ form.get('nome', '') }}"
+                                placeholder="Digite seu nome completo"
+                                autocomplete="name"
+                                maxlength="120"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Matrícula -->
+                        <div class="campo-formulario">
+
+                            <label for="matricula">Matrícula *</label>
+
+                            <input
+                                type="text"
+                                id="matricula"
+                                name="matricula" value="{{ form.get('matricula', '') }}"
+                                placeholder="Digite sua matrícula"
+                                autocomplete="off"
+                                maxlength="30"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- E-mail -->
+                        <div class="campo-formulario">
+
+                            <label for="email">E-mail institucional *</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email" value="{{ form.get('email', '') }}"
+                                placeholder="seuemail@ifbaiano.edu.br"
+                                autocomplete="email"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- Telefone -->
+                        <div class="campo-formulario">
+
+                            <label for="telefone">Telefone (opcional)</label>
+
+                            <input
+                                type="tel"
+                                id="telefone"
+                                name="telefone" value="{{ form.get('telefone', '') }}"
+                                placeholder="(00) 00000-0000"
+                                autocomplete="tel"
+                                maxlength="20"
+                            >
+
+                        </div>
+
+                        <!-- Perfil -->
+                        <div class="campo-formulario">
+
+                            <label for="perfil">Perfil de acesso solicitado *</label>
+
+                            <select id="perfil" name="perfil" required>
+
+                                <option value="" disabled {% if not form.get('perfil') %}selected{% endif %}>
+                                    Selecione o perfil
+                                </option>
+
+                                <option value="solicitante" {% if form.get('perfil') == 'solicitante' %}selected{% endif %}>Solicitante</option>
+
+                                <option value="motorista" {% if form.get('perfil') == 'motorista' %}selected{% endif %}>Motorista</option>
+
+                                <option value="responsavel_aprovacao" {% if form.get('perfil') == 'responsavel_aprovacao' %}selected{% endif %}>
+                                    Responsável pela aprovação
+                                </option>
+
+                                <option value="outro" {% if form.get('perfil') == 'outro' %}selected{% endif %}>Outro</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Especificação do perfil -->
+                        <div class="campo-formulario" id="campoPerfilOutro" {% if form.get('perfil') != 'outro' %}hidden{% endif %}>
+
+                            <label for="perfilOutro">
+                                Informe seu cargo ou função *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="perfilOutro"
+                                name="perfilOutro" value="{{ form.get('perfilOutro', '') }}"
+                                placeholder="Ex.: Diretor, Coordenador, Técnico administrativo"
+                                maxlength="100"
+                            >
+
+                        </div>
+
+                        <!-- Senha -->
+                        <div class="campo-formulario">
+
+                            <label for="senha">Senha *</label>
+
+                            <div class="campo-senha">
+
+                                <input
+                                    type="password"
+                                    id="senha"
+                                    name="senha"
+                                    placeholder="Digite sua senha"
+                                    autocomplete="new-password"
+                                    minlength="8" maxlength="128"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    data-senha="senha"
+                                    aria-label="Mostrar ou ocultar senha"
+                                >
+
+                                    <span class="material-symbols-outlined" id="iconeSenha">
+                                        visibility
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Confirmar senha -->
+                        <div class="campo-formulario">
+
+                            <label for="confirmarSenha">Confirmar senha *</label>
+
+                            <div class="campo-senha">
+
+                                <input
+                                    type="password"
+                                    id="confirmarSenha"
+                                    name="confirmarSenha"
+                                    placeholder="Confirme sua senha"
+                                    autocomplete="new-password"
+                                    minlength="8" maxlength="128"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    data-senha="confirmarSenha"
+                                    aria-label="Mostrar ou ocultar confirmação da senha"
+                                >
+
+                                    <span class="material-symbols-outlined" id="iconeConfirmarSenha">
+                                        visibility
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Requisitos de senha -->
+                        <div class="requisitos-senha">
+
+                            <strong>A senha deve conter:</strong>
+
+                            <ul>
+                                <li id="reqTamanho">Pelo menos 8 caracteres</li>
+                                <li id="reqMaiuscula">Uma letra maiúscula</li>
+                                <li id="reqMinuscula">Uma letra minúscula</li>
+                                <li id="reqNumero">Um número</li>
+                                <li id="reqEspecial">Um caractere especial</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Mensagem -->
+                    <div
+                        id="mensagemCadastro"
+                        class="mensagem-cadastro erro"
+                        role="status"
+                        aria-live="polite"
+                        {% if not erro %}hidden{% endif %}
+                    >{{ erro or '' }}</div>
+
+                    <!-- BOTÕES -->
+                    <div class="botoes-formulario">
+
+                        <button type="submit" class="btn-salvar">
+                            Salvar
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-cancelar"
+                            id="btnCancelarCadastro"
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/cadastro_acesso.js') }}" defer></script>
+</body>
+</html>

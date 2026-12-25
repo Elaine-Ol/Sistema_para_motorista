@@ -1,0 +1,85 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Detalhes da Reserva" %}
+{% set subtitulo = "Informações da solicitação de viagem." %}
+{% set pagina_ativa = "solicitacoes" if pode_aprovar and r.solicitante_id != g.usuario.id else "minhas-reservas" %}
+{% block conteudo %}
+<article class="painel-op">
+    <div class="cabecalho-painel">
+        <h3>Reserva #{{ r.id }}</h3>
+        <span class="status-op {{ r.status }}">{{ status_nomes[r.status] }}</span>
+    </div>
+    <dl class="detalhes-op">
+        <div><dt>Veículo</dt><dd>{{ r.marca }} {{ r.modelo }} — {{ r.placa }}</dd></div>
+        <div><dt>Identificador</dt><dd>{{ r.identificador }}</dd></div>
+        <div><dt>Saída</dt><dd>{{ r.data_saida.strftime('%d/%m/%Y às %H:%M') }}</dd></div>
+        <div><dt>Retorno</dt><dd>{{ r.data_retorno.strftime('%d/%m/%Y às %H:%M') }}</dd></div>
+        <div><dt>Solicitante</dt><dd>{{ r.solicitante }}</dd></div>
+        <div><dt>Motorista</dt><dd>{{ r.motorista }}</dd></div>
+        <div><dt>Destino</dt><dd>{{ r.destino }}</dd></div>
+        <div><dt>Finalidade / Justificativa</dt><dd>{{ r.finalidade }}</dd></div>
+        {% if r.aprovador %}<div><dt>Responsável pela análise</dt><dd>{{ r.aprovador }}</dd></div>{% endif %}
+        {% if r.motivo_rejeicao %}<div><dt>Motivo da rejeição</dt><dd>{{ r.motivo_rejeicao }}</dd></div>{% endif %}
+    </dl>
+    {% if r.status=='aprovada' %}
+    <section class="bloco-acoes-op">
+        <h3>Retirada e devolução</h3>
+        {% if r.retirada_em %}
+        <dl class="detalhes-op">
+            <div><dt>Retirada real</dt><dd>{{ r.retirada_em.strftime('%d/%m/%Y às %H:%M') }}</dd></div>
+            <div><dt>Quilometragem na retirada</dt><dd>{{ r.km_retirada }} km</dd></div>
+            {% if r.devolucao_em %}
+            <div><dt>Devolução real</dt><dd>{{ r.devolucao_em.strftime('%d/%m/%Y às %H:%M') }}</dd></div>
+            <div><dt>Quilometragem na devolução</dt><dd>{{ r.km_devolucao }} km</dd></div>
+            {% else %}<div><dt>Movimentação</dt><dd><span class="status-op em_uso">Em uso</span></dd></div>{% endif %}
+            {% if r.observacoes_movimentacao %}<div><dt>Observações</dt><dd>{{ r.observacoes_movimentacao }}</dd></div>{% endif %}
+        </dl>
+        {% if pode_aprovar and not r.devolucao_em %}
+        <form method="POST" action="{{ url_for('movimentar_veiculo',reserva_id=r.id) }}" data-confirmacao="Confirma a devolução do veículo?" class="form-movimentacao">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-op-grid"><div class="campo-op"><label for="kmDevolucao">Quilometragem na devolução *</label><input id="kmDevolucao" name="km" type="number" min="{{ r.km_retirada or 0 }}" max="4294967295" required></div>
+            <div class="campo-op"><label for="obsDevolucao">Observações</label><textarea id="obsDevolucao" name="observacoes" maxlength="500" rows="2"></textarea></div></div>
+            <button class="btn-op-principal" name="acao" value="devolver">Registrar devolução</button>
+        </form>
+        {% endif %}
+        {% elif pode_aprovar and r.data_saida<=agora<r.data_retorno %}
+        <form method="POST" action="{{ url_for('movimentar_veiculo',reserva_id=r.id) }}" data-confirmacao="Confirma a retirada do veículo?" class="form-movimentacao">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-op-grid"><div class="campo-op"><label for="kmRetirada">Quilometragem na retirada *</label><input id="kmRetirada" name="km" type="number" min="0" max="4294967295" required></div>
+            <div class="campo-op"><label for="obsRetirada">Observações</label><textarea id="obsRetirada" name="observacoes" maxlength="500" rows="2"></textarea></div></div>
+            <button class="btn-op-principal" name="acao" value="retirar">Registrar retirada</button>
+        </form>
+        {% elif r.data_saida>agora %}<p class="texto-op">A retirada poderá ser registrada a partir do horário de saída.</p>
+        {% else %}<p class="texto-op">Nenhuma retirada registrada.</p>{% endif %}
+    </section>
+    {% endif %}
+    {% if pode_aprovar and r.status=='pendente' %}
+    <section class="bloco-acoes-op">
+        <h3>Analisar solicitação</h3>
+        {% if r.data_saida > agora %}
+        <form method="POST" action="{{ url_for('analisar_reserva', reserva_id=r.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn-op-principal" name="acao" value="aprovar">Aprovar reserva</button>
+        </form>
+        {% else %}<p class="texto-op">A data de saída já passou. Não é possível aprovar.</p>{% endif %}
+        <form method="POST" action="{{ url_for('analisar_reserva', reserva_id=r.id) }}" class="form-rejeicao">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="campo-op"><label for="motivo">Motivo da rejeição *</label><textarea id="motivo" name="motivo" maxlength="500" rows="2" required></textarea></div>
+            <button class="btn-op-perigo" name="acao" value="rejeitar">Rejeitar reserva</button>
+        </form>
+    </section>
+    {% endif %}
+    <div class="topo-acoes depois-form">
+        <a class="btn-op-secundario" href="{{ url_for('aprovar_solicitacoes') if pagina_ativa=='solicitacoes' else url_for('minhas_reservas') }}">Voltar</a>
+        {% if r.status=='pendente' and r.solicitante_id==g.usuario.id and r.data_saida>agora %}
+        <a class="btn-op-principal" href="{{ url_for('editar_reserva', reserva_id=r.id) }}">Alterar reserva</a>
+        {% endif %}
+        {% if r.status in ('pendente','aprovada') and r.data_saida>agora and not r.retirada_em %}
+        <form method="POST" action="{{ url_for('cancelar_reserva', reserva_id=r.id) }}" data-confirmacao="Deseja realmente cancelar esta reserva?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn-op-perigo" type="submit">Cancelar reserva</button>
+        </form>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/operacional.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,31 @@
+# Variaveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Ambientes virtuais
+.venv/
+.venv_local/
+venv/
+env/
+
+# Arquivos temporarios do Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Backups e exportacoes
+backup_*/
+backup*.sql
+Backups_IFBaiano/
+*.zip
+*.dump
+
+# Logs
+*.log
+
+# Configuracoes locais
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

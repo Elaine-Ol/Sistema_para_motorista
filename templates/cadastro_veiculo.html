@@ -1,0 +1,35 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Editar veículo" if editar else "Cadastro de veículo" %}
+{% set subtitulo = "Informe os dados do veículo e sua situação operacional." %}
+{% set pagina_ativa = "veiculos" %}
+{% block conteudo %}
+<section class="painel-op">
+    <h3>{{ titulo }}</h3>
+    <form method="POST" action="{{ url_for('editar_veiculo', veiculo_id=veiculo_id) if editar else url_for('cadastro_veiculo') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-op-grid">
+            <div class="campo-op"><label for="identificador">Identificador interno</label><input id="identificador" name="identificador" maxlength="30" value="{{ d.get('identificador','') }}" placeholder="Gerado automaticamente se vazio" {% if editar %}required{% endif %}></div>
+            <div class="campo-op"><label for="placa">Placa *</label><input id="placa" name="placa" maxlength="8" value="{{ d.get('placa','') }}" placeholder="ABC1D23" required></div>
+            <div class="campo-op"><label for="marca">Marca *</label><input id="marca" name="marca" maxlength="50" value="{{ d.get('marca','') }}" placeholder="Ex.: Fiat" required></div>
+            <div class="campo-op"><label for="modelo">Modelo *</label><input id="modelo" name="modelo" maxlength="80" value="{{ d.get('modelo','') }}" placeholder="Ex.: Cronos" required></div>
+            <div class="campo-op"><label for="ano">Ano *</label><input id="ano" name="ano" type="number" min="1900" max="{{ ano_max }}" value="{{ d.get('ano','') }}" required></div>
+            <div class="campo-op"><label for="tipo">Tipo *</label>
+                <select id="tipo" name="tipo" required><option value="">Selecione</option>
+                    {% for chave,nome in tipos.items() %}<option value="{{ chave }}" {% if d.get('tipo')==chave %}selected{% endif %}>{{ nome }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="campo-op"><label for="situacao">Situação *</label>
+                <select id="situacao" name="situacao" required>
+                    <option value="disponivel" {% if d.get('situacao')=='disponivel' %}selected{% endif %}>Disponível</option>
+                    <option value="inativo" {% if d.get('situacao')=='inativo' %}selected{% endif %}>Inativo</option>
+                </select>
+                <small>Reservado e em uso são calculados pelo sistema.</small>
+            </div>
+        </div>
+        <div class="topo-acoes depois-form">
+            <button type="submit" class="btn-op-principal">Salvar veículo</button>
+            <a class="btn-op-secundario" href="{{ url_for('consultar_veiculos') }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

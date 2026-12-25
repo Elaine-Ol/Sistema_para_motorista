@@ -1,0 +1,326 @@
+
+/* =========================================
+   TELA DE REDEFINIÇÃO DE SENHA
+========================================= */
+
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 35px 20px;
+    background: #f1f5f6;
+}
+
+.redefinicao-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================
+   ÍCONE
+========================================= */
+
+.icone-redefinicao {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f1ed;
+    border-radius: 50%;
+}
+
+.icone-redefinicao span {
+    font-size: 35px;
+    color: #064b3b;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho-redefinicao {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.cabecalho-redefinicao h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #064b3b;
+    margin-bottom: 10px;
+}
+
+.cabecalho-redefinicao p {
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =========================================
+   CAMPOS DO FORMULÁRIO
+========================================= */
+
+.campo-formulario {
+    margin-bottom: 20px;
+}
+
+.campo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.campo-formulario > input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #ced4da;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.campo-formulario input:focus {
+    border-color: #064b3b;
+    box-shadow: 0 0 0 3px rgba(6, 75, 59, 0.10);
+}
+
+
+/* =========================================
+   CAMPO DE SENHA E ÍCONES
+========================================= */
+
+.campo-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.campo-input > span {
+    position: absolute;
+    left: 13px;
+    color: #777777;
+    font-size: 21px;
+    pointer-events: none;
+}
+
+.campo-input input {
+    width: 100%;
+    height: 46px;
+    padding: 0 45px;
+    border: 1px solid #ced4da;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.campo-input input:focus {
+    border-color: #064b3b;
+    box-shadow: 0 0 0 3px rgba(6, 75, 59, 0.10);
+}
+
+
+/* BOTÃO MOSTRAR SENHA */
+
+.mostrar-senha {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #777777;
+    cursor: pointer;
+}
+
+.mostrar-senha:hover {
+    color: #064b3b;
+}
+
+.mostrar-senha span {
+    font-size: 21px;
+}
+
+
+/* =========================================
+   REQUISITOS DA SENHA
+========================================= */
+
+.requisitos-senha {
+    margin-top: 12px;
+    padding: 14px;
+    background: #f1f5f6;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.requisitos-senha strong {
+    display: block;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.requisitos-senha ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.requisitos-senha li {
+    color: #777777;
+    margin-bottom: 5px;
+    transition: color 0.2s;
+}
+
+.requisitos-senha li:last-child {
+    margin-bottom: 0;
+}
+
+.requisitos-senha li.valido {
+    color: #176b38;
+    font-weight: 600;
+}
+
+.requisitos-senha li.valido::marker {
+    color: #176b38;
+}
+
+
+/* =========================================
+   DICA DE SENHA
+========================================= */
+
+.dica-senha {
+    margin: -5px 0 18px;
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.mensagem {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mensagem[hidden] {
+    display: none;
+}
+
+.mensagem.erro {
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid #f5c2c7;
+}
+
+.mensagem.sucesso {
+    color: #0f5132;
+    background: #d1e7dd;
+    border: 1px solid #badbcc;
+}
+
+
+/* =========================================
+   BOTÃO REDEFINIR
+========================================= */
+
+.btn-redefinir {
+    width: 100%;
+    height: 47px;
+    border: none;
+    border-radius: 7px;
+    background: #064b3b;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-redefinir:hover {
+    background: #04382c;
+}
+
+.btn-redefinir:disabled {
+    background: #8b9c96;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   VOLTAR PARA LOGIN
+========================================= */
+
+.voltar-login {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.voltar-login a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #064b3b;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.voltar-login a:hover {
+    color: #08745a;
+    text-decoration: underline;
+}
+
+.voltar-login a span {
+    font-size: 19px;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .main-container {
+        padding: 20px 12px;
+    }
+
+    .redefinicao-container {
+        padding: 25px 20px;
+    }
+
+    .cabecalho-redefinicao h1 {
+        font-size: 22px;
+    }
+
+    .cabecalho-redefinicao p {
+        font-size: 13px;
+    }
+
+}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ codigo }} | Sistema de Reserva de Veículos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/erro_integrado.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="erro-integrado">
+    <main class="erro-card">
+        <span class="material-symbols-outlined erro-icone" aria-hidden="true">info</span>
+        <h1>{{ codigo }}</h1>
+        <p>{{ mensagem }}</p>
+        <a class="btn-voltar-erro" href="{{ url_for('inicio') }}">Voltar ao sistema</a>
+    </main>
+</body>
+</html>

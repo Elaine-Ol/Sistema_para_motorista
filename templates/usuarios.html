@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários | Sistema de Reserva de Veículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tela_inicial.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/integracao_acesso.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/operacional.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+<div class="grid-container layout-operacional">
+    <header class="header">
+        <div class="titulo-header"><h2>Usuários</h2><p>Analise as solicitações de cadastro e consulte as contas.</p></div>
+        <a class="destaque" href="{{ url_for('perfil') }}">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>{{ g.usuario.nome }}
+        </a>
+    </header>
+    {% set pagina_ativa = 'usuarios' %}
+    {% include "_menu_sistema.html" %}
+    <main class="main-container">
+        {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+        <p class="mensagem-acesso {{ categoria }}" role="status">{{ mensagem }}</p>
+        {% endfor %}
+        <div class="usuarios-topo">
+            <form method="GET" action="{{ url_for('usuarios') }}" role="search" class="usuarios-pesquisa">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                <input type="search" name="q" value="{{ q }}" maxlength="150" aria-label="Buscar usuário" placeholder="Buscar por nome, matrícula ou e-mail...">
+            </form>
+        </div>
+        <div class="tabela-usuarios table-responsive">
+            <table class="table">
+                <thead>
+                    <tr><th>Nome / E-mail</th><th>Matrícula</th><th>Perfil</th><th>Status</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                {% for u in usuarios %}
+                    <tr>
+                        <td>{{ u.nome }}<span class="usuario-email">{{ u.email }}</span></td>
+                        <td>{{ u.matricula }}</td>
+                        <td>
+                        {% if u.status_cadastro == 'pendente' %}
+                            Solicitado: {{ pedidos[u.perfil_solicitado] }}
+                            {% if u.especificacao_perfil %} — {{ u.especificacao_perfil }}{% endif %}
+                        {% else %}{{ perfis[u.perfil] }}{% endif %}
+                        </td>
+                        <td>
+                        {% if u.status_cadastro == 'pendente' %}<span class="badge text-bg-warning">Pendente</span>
+                        {% elif u.status_cadastro == 'rejeitado' %}<span class="status-usuario inativo">Rejeitado</span>
+                        {% elif u.ativo %}<span class="status-usuario ativo">Ativo</span>
+                        {% else %}<span class="status-usuario inativo">Inativo</span>{% endif %}
+                        </td>
+                        <td>
+                        {% if u.status_cadastro == 'pendente' %}
+                            <form method="POST" class="form-aprovacao" action="{{ url_for('analisar_usuario', usuario_id=u.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <select name="perfil" class="form-select form-select-sm" aria-label="Perfil a conceder">
+                                    <option value="servidor">Servidor</option>
+                                    <option value="motorista"{% if u.perfil_solicitado == 'motorista' %} selected{% endif %}>Motorista</option>
+                                    <option value="responsavel_aprovacao"{% if u.perfil_solicitado == 'responsavel_aprovacao' %} selected{% endif %}>Responsável aprovação</option>
+                                </select>
+                                <button class="btn btn-success btn-sm" name="acao" value="aprovar">Aprovar</button>
+                                <button class="btn btn-outline-danger btn-sm" name="acao" value="rejeitar">Rejeitar</button>
+                            </form>
+                        {% elif u.status_cadastro == 'aprovado' %}
+                            <div class="acoes-conta">
+                                {% if u.perfil != 'admin' %}
+                                <a class="btn-op-mini" href="{{ url_for('editar_usuario',usuario_id=u.id) }}">Editar</a>
+                                {% endif %}
+                                {% if u.ativo %}
+                                <a class="btn-op-mini" href="{{ url_for('recuperacao_administrativa',usuario_id=u.id) }}">Recuperar senha</a>
+                                {% endif %}
+                            </div>
+                        {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                {% else %}<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+</body>
+</html>

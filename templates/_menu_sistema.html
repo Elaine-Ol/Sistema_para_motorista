@@ -1,0 +1,35 @@
+<aside id="sidebar">
+    <div class="sidebar-title">
+        <div class="sidebar-brand">
+            <img src="{{ url_for('static', filename='img/if.svg.webp') }}" alt="Logo do Instituto Federal Baiano" class="img-if">
+            <span>Instituto Federal Baiano</span>
+        </div>
+    </div>
+    {% macro link(chave, destino, icone, rotulo) -%}
+    <a class="sidebar-lista-item{% if pagina_ativa == chave %} active{% endif %}" href="{{ destino }}"{% if pagina_ativa == chave %} aria-current="page"{% endif %}>
+        <span class="material-symbols-outlined icon-dashboard" aria-hidden="true">{{ icone }}</span><span>{{ rotulo }}</span>
+    </a>
+    {%- endmacro %}
+    <nav class="sidebar-lista" aria-label="Menu principal">
+        {{ link('inicio', url_for('tela_inicial'), 'home', 'Início') }}
+        {{ link('veiculos', url_for('consultar_veiculos'), 'electric_car', 'Veículos') }}
+        {{ link('reserva', url_for('solicitar_reserva'), 'calendar_add_on', 'Solicitar Reserva') }}
+        {{ link('minhas-reservas', url_for('minhas_reservas'), 'event_note', 'Minhas reservas') }}
+        {% if g.usuario.perfil in ('admin','responsavel_aprovacao') %}
+        {{ link('solicitacoes', url_for('aprovar_solicitacoes'), 'article', 'Solicitações') }}
+        {% endif %}
+        {% if g.usuario.perfil == 'admin' %}
+        {{ link('usuarios', url_for('usuarios'), 'group', 'Usuários') }}
+        {{ link('manutencao', url_for('manutencao'), 'build', 'Manutenção') }}
+        {{ link('relatorios', url_for('relatorios'), 'bar_chart', 'Relatórios') }}
+        {% endif %}
+        {{ link('notificacoes', url_for('notificacoes'), 'notifications', 'Notificações') }}
+        {{ link('perfil', url_for('perfil'), 'person', 'Meu perfil') }}
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-sair-integrado">
+                <span class="material-symbols-outlined icon-dashboard" aria-hidden="true">logout</span><span>Sair</span>
+            </button>
+        </form>
+    </nav>
+</aside>

@@ -1,0 +1,42 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Relatórios" %}
+{% set subtitulo = "Consulte viagens, movimentações e manutenções por período." %}
+{% set pagina_ativa = "relatorios" %}
+{% block conteudo %}
+<section class="painel-op">
+    <form class="form-filtros" action="{{ url_for('relatorios') }}" method="GET">
+        <div class="campo-op"><label for="inicio">Data inicial</label><input id="inicio" type="date" name="inicio" value="{{ inicio.isoformat() }}" required></div>
+        <div class="campo-op"><label for="fim">Data final</label><input id="fim" type="date" name="fim" value="{{ fim.isoformat() }}" required></div>
+        <button type="submit" class="btn-op-principal">Filtrar</button>
+        <a class="btn-op-secundario" href="{{ url_for('relatorios') }}">Mês atual</a>
+    </form>
+    <p class="texto-op">Reservas agrupadas pela data de saída e manutenções pela data de início. Quilometragem inclui apenas devoluções registradas das reservas no período.</p>
+</section>
+<div class="resumo-op">
+    <div class="painel-op resumo-item"><span>Reservas no período</span><strong>{{ reservas|length }}</strong></div>
+    <div class="painel-op resumo-item"><span>Aprovadas</span><strong>{{ totais.aprovada }}</strong></div>
+    <div class="painel-op resumo-item"><span>Pendentes</span><strong>{{ totais.pendente }}</strong></div>
+    <div class="painel-op resumo-item"><span>Rejeitadas / canceladas</span><strong>{{ totais.rejeitada + totais.cancelada }}</strong></div>
+    <div class="painel-op resumo-item"><span>Manutenções</span><strong>{{ manutencoes|length }}</strong></div>
+    <div class="painel-op resumo-item"><span>Quilômetros percorridos</span><strong>{{ km }} km</strong></div>
+</div>
+<section class="painel-op painel-tabela">
+    <div class="cabecalho-painel"><h3>Reservas no período</h3><a class="btn-op-secundario" href="{{ url_for('exportar_relatorio',inicio=inicio.isoformat(),fim=fim.isoformat(),tipo='reservas') }}">Exportar CSV</a></div>
+    <div class="table-responsive"><table class="tabela-op">
+        <thead><tr><th>ID</th><th>Solicitante</th><th>Veículo</th><th>Saída</th><th>Destino</th><th>Status</th><th>KM</th></tr></thead>
+        <tbody>{% for r in reservas %}<tr>
+            <td><a href="{{ url_for('detalhes_reserva',reserva_id=r.id) }}">#{{ r.id }}</a></td><td>{{ r.solicitante }}</td><td>{{ r.marca }} {{ r.modelo }}<small class="linha-secundaria">{{ r.placa }}</small></td>
+            <td>{{ r.data_saida.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ r.destino }}</td>
+            <td><span class="status-op {{ r.status }}">{{ status_nomes[r.status] }}</span></td>
+            <td>{{ r.km_devolucao-r.km_retirada if r.devolucao_em and r.km_devolucao is not none and r.km_retirada is not none else '—' }}</td>
+        </tr>{% else %}<tr><td colspan="7" class="vazio-op">Nenhuma reserva no período.</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+<section class="painel-op painel-tabela">
+    <div class="cabecalho-painel"><h3>Manutenções no período</h3><a class="btn-op-secundario" href="{{ url_for('exportar_relatorio',inicio=inicio.isoformat(),fim=fim.isoformat(),tipo='manutencoes') }}">Exportar CSV</a></div>
+    <div class="table-responsive"><table class="tabela-op"><thead><tr><th>Veículo</th><th>Tipo</th><th>Início</th><th>Status</th></tr></thead>
+        <tbody>{% for m in manutencoes %}<tr><td>{{ m.marca }} {{ m.modelo }} — {{ m.placa }}</td><td>{{ m.tipo|capitalize }}</td><td>{{ m.data_inicio.strftime('%d/%m/%Y') }}</td><td><span class="status-op {{ m.status }}">{{ status_manut[m.status] }}</span></td></tr>
+        {% else %}<tr><td colspan="4" class="vazio-op">Nenhuma manutenção no período.</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}

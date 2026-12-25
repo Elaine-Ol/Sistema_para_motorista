@@ -1,0 +1,57 @@
+{% extends "base_operacional.html" %}
+{% set titulo = "Manutenção de Veículos" %}
+{% set subtitulo = "Agende, acompanhe e registre a conclusão das manutenções da frota." %}
+{% set pagina_ativa = "manutencao" %}
+{% block conteudo %}
+<section class="painel-op">
+    <h3>Nova manutenção</h3>
+    <form method="POST" action="{{ url_for('manutencao') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-op-grid">
+            <div class="campo-op"><label for="veiculo">Veículo *</label>
+                <select id="veiculo" name="veiculo_id" required>
+                    <option value="">Selecione</option>
+                    {% for v in veiculos %}<option value="{{ v.id }}">{{ v.marca }} {{ v.modelo }} — {{ v.placa }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="campo-op"><label for="tipo">Tipo *</label><select id="tipo" name="tipo" required><option value="preventiva">Preventiva</option><option value="corretiva">Corretiva</option></select></div>
+            <div class="campo-op"><label for="data_inicio">Data de início *</label><input type="date" id="data_inicio" name="data_inicio" min="{{ hoje.isoformat() }}" value="{{ hoje.isoformat() }}" required></div>
+            <div class="campo-op"><label for="previsao_termino">Previsão de término</label><input type="date" id="previsao_termino" name="previsao_termino" min="{{ hoje.isoformat() }}"><small>Sem previsão, o período fica bloqueado a partir do início.</small></div>
+            <div class="campo-op campo-largo"><label for="descricao">Descrição *</label><textarea id="descricao" name="descricao" maxlength="500" rows="3" required placeholder="Informe o serviço a ser realizado"></textarea></div>
+        </div>
+        <p class="texto-op">A manutenção agendada impede reservas conflitantes. Ao iniciar a manutenção, o veículo permanece indisponível até a conclusão.</p>
+        <div class="topo-acoes depois-form"><button type="submit" class="btn-op-principal">Agendar manutenção</button></div>
+    </form>
+</section>
+<section class="painel-op painel-tabela">
+    <div class="cabecalho-painel">
+        <h3>Histórico de manutenções</h3>
+        <form action="{{ url_for('manutencao') }}" method="GET" class="form-filtros">
+            <div class="campo-op"><label for="status">Status</label><select name="status" id="status"><option value="">Todas</option>
+                {% for chave,nome in status_nomes.items() %}<option value="{{ chave }}"{% if filtro==chave %} selected{% endif %}>{{ nome }}</option>{% endfor %}
+            </select></div><button class="btn-op-secundario">Filtrar</button>
+        </form>
+    </div>
+    <div class="table-responsive"><table class="tabela-op">
+        <thead><tr><th>Veículo</th><th>Tipo / Descrição</th><th>Início</th><th>Previsão</th><th>Término</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody>{% for m in manutencoes %}<tr>
+            <td>{{ m.marca }} {{ m.modelo }}<small class="linha-secundaria">{{ m.placa }}</small></td>
+            <td>{{ m.tipo|capitalize }}<small class="linha-secundaria">{{ m.descricao }}</small></td>
+            <td>{{ m.data_inicio.strftime('%d/%m/%Y') }}</td>
+            <td>{{ m.previsao_termino.strftime('%d/%m/%Y') if m.previsao_termino else 'Sem previsão' }}</td>
+            <td>{{ m.data_termino.strftime('%d/%m/%Y') if m.data_termino else '—' }}</td>
+            <td><span class="status-op {{ m.status }}">{{ status_nomes[m.status] }}</span></td>
+            <td>{% if m.status in ('pendente','em_andamento') %}
+                <form method="POST" action="{{ url_for('atualizar_manutencao',manutencao_id=m.id) }}" class="acoes-conta" data-confirmacao="Confirma a alteração da manutenção?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% if m.status=='pendente' %}
+                        {% if m.data_inicio<=hoje %}<button class="btn-op-mini" name="acao" value="iniciar">Iniciar</button>{% endif %}
+                        <button class="btn-op-mini" name="acao" value="cancelar">Cancelar</button>
+                    {% else %}<button class="btn-op-mini" name="acao" value="concluir">Concluir</button>{% endif %}
+                </form>
+            {% else %}—{% endif %}</td>
+        </tr>{% else %}<tr><td colspan="7" class="vazio-op">Nenhuma manutenção encontrada.</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/operacional.js') }}" defer></script>{% endblock %}

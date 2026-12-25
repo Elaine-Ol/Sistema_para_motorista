@@ -1,0 +1,21 @@
+<section class="painel-op painel-tabela">
+    <div class="cabecalho-painel"><h3>Lista de reservas</h3><span>{{ reservas|length }} registro(s)</span></div>
+    <div class="table-responsive">
+        <table class="tabela-op">
+            <thead><tr><th>ID</th>{% if todas %}<th>Solicitante</th>{% endif %}<th>Veículo</th><th>Período</th><th>Motorista</th><th>Destino</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+            {% for r in reservas %}
+                <tr>
+                    <td>#{{ r.id }}</td>
+                    {% if todas %}<td>{{ r.solicitante }}</td>{% endif %}
+                    <td>{{ r.marca }} {{ r.modelo }}<small class="linha-secundaria">{{ r.placa }}</small></td>
+                    <td>{{ r.data_saida.strftime('%d/%m/%Y %H:%M') }}<small class="linha-secundaria">até {{ r.data_retorno.strftime('%d/%m/%Y %H:%M') }}</small></td>
+                    <td>{{ r.motorista }}</td><td>{{ r.destino }}</td>
+                    <td><span class="status-op {{ r.status }}">{{ status_nomes[r.status] }}</span></td>
+                    <td><a class="btn-op-mini" href="{{ url_for('detalhes_reserva', reserva_id=r.id) }}">{{ 'Analisar' if todas and r.status=='pendente' else 'Ver detalhes' }}</a></td>
+                </tr>
+            {% else %}<tr><td colspan="{{ 8 if todas else 7 }}" class="vazio-op">Nenhuma reserva encontrada.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

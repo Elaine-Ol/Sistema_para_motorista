@@ -1,0 +1,21 @@
+OPCIONAL: envio real de códigos de recuperação por e-mail
+
+Para habilitar o envio automático, solicite ao setor responsável um
+serviço SMTP autorizado. Adicione ao .env LOCAL as variáveis abaixo,
+substituindo todos os valores de exemplo:
+
+SMTP_HOST=servidor.smtp.autorizado
+SMTP_PORT=587
+SMTP_SECURITY=starttls
+SMTP_USER=conta_autorizada
+SMTP_PASSWORD=senha_da_conta_autorizada
+SMTP_FROM=conta@dominio.autorizado
+
+Se o provedor exigir TLS implícito, utilize SMTP_SECURITY=ssl e a porta
+correspondente fornecida pelo serviço (frequentemente 465).
+O sistema exige TLS e autenticação SMTP. Não utilize credenciais de
+terceiros, não compartilhe o .env e não envie senhas para o GitHub.
+Não copie os exemplos literalmente: peça os dados reais do serviço.
+Se não houver SMTP disponível, deixe essas variáveis AUSENTES. A
+recuperação administrativa por código ficará disponível.
+Reinicie o Flask após mudar o arquivo .env.
